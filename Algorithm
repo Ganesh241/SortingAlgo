@@ -1,0 +1,145 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+void merge(vector<int>&v,int low,int mid,int high)
+{
+    int left=low;
+    int right=mid+1;
+    
+    vector<int>temp;
+    
+    while(left<=mid && right<=high)
+    {
+        if(v[left]<v[right])
+        {
+            temp.push_back(v[left++]);
+        }
+        else
+        {
+            temp.push_back(v[right++]);
+        }
+    }
+    
+    while(left<=mid)
+    {
+        temp.push_back(v[left++]);
+    }
+    while(right<=high)
+    {
+        temp.push_back(v[right++]);
+    }
+    
+    
+    for(int i=low;i<=high;i++)
+    {
+        v[i]=temp[i-low];
+    }
+}
+void mergesort(vector<int>&v,int low,int high)
+{
+    if(low>=high)return;
+    
+    int mid=(low+high)/2;
+    
+    mergesort(v,low,mid);
+    mergesort(v,mid+1,high);
+    
+    merge(v,low,mid,high);
+}
+
+int main()
+{
+    // selection sort algorithm
+    // int n;
+    // cin >> n;
+    // vector<int> v;
+    // for (int i = 0; i < n; i++)
+    // {
+    //     int num;
+    //     cin >> num;
+    //     v.push_back(num);
+    // }
+
+    // for (int i = 0; i < n - 1; i++)
+    // {
+    //     int miniIndex = i;
+    //     for (int j = i + 1; j < n; j++)
+    //     {
+    //         if (v[j] < v[miniIndex])
+    //         {
+    //             miniIndex = j;
+    //         }
+    //     }
+    //     swap(v[i], v[miniIndex]);
+    // }
+
+    // for (int i = 0; i < n; i++)
+    // {
+    //     cout << v[i] << " ";
+    // }
+
+
+    // bubble sort
+    // int n;
+    // cin >> n;
+    // vector<int> v;
+    // for (int i = 0; i < n; i++)
+    // {
+    //     int num;
+    //     cin >> num;
+    //     v.push_back(num);
+    // }
+    // for(int i=0;i<n;i++)
+    // {
+    //     bool f=false;
+    //     for(int j=i+1;j<n-i;j++)
+    //     {
+    //         if(v[j]<v[i])
+    //         {
+    //             swap(v[i],v[j]);
+    //             f=true;
+    //         }
+    //     }
+    //     if(f==false)
+    //     {
+    //         break;
+    //     }
+    // }
+    
+    
+    // insertion sort
+    // for(int i=0;i<n;i++)
+    // {
+    //     int j=i;
+    //     while(j>0 && v[j]<v[j-1])
+    //     {
+    //         swap(v[j],v[j-1]);
+    //         j--;
+    //     }
+    // }
+    // for (int i = 0; i < n; i++)
+    // {
+    //     cout << v[i] << " ";
+    // }
+    
+    
+    
+    //merge sort
+    int n;
+    cin >> n;
+    vector<int> v;
+    for (int i = 0; i < n; i++)
+    {
+        int num;
+        cin >> num;
+        v.push_back(num);
+    }
+    
+    mergesort(v,0,n-1);
+    
+    for (int i = 0; i < n; i++)
+    {
+        cout << v[i] << " ";
+    }
+    return 0;
+}
